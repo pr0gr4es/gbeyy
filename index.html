@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        body { margin: 0; background: #0a0000; font-family: 'Tahoma', sans-serif; overflow-x: hidden; }
+        
+        .stars-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 4s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+        #start-screen { height: 100vh; display: flex; justify-content: center; align-items: center; color: white; cursor: pointer; text-align: center; }
+
+        .content-section { 
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; 
+            padding: 10px; opacity: 0; transition: opacity 1s; 
+        }
+        
+        /* بۆکسەکان لە مۆبایلدا گەورە دەبن */
+        .box { 
+            width: 95%; max-width: 600px; padding: 40px 20px; 
+            background: rgba(20, 0, 0, 0.8); border: 1px solid #800000; 
+            border-radius: 25px; color: white; text-align: center; 
+            backdrop-filter: blur(15px); box-shadow: 0 0 30px rgba(128,0,0,0.5); 
+            font-size: 1.4rem; line-height: 2; 
+        }
+
+        .heart { display: inline-block; cursor: pointer; font-size: 3rem; animation: beat 1s infinite alternate; margin-top: 30px; }
+        @keyframes beat { from { transform: scale(1); } to { transform: scale(1.4); } }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="stars"></div>
+
+<div id="start-screen" onclick="showContent()"><h1>کلیک بکە... 🥀</h1></div>
+
+<div id="main-content" style="display: none;">
+    <div class="content-section" id="s1"><div class="box">ڕۆیشتنت ئەوەی فێر کردم کە 'هەموو کەسێک شایەنی مانەوە نییە'.<br><span class="heart" onclick="next(1)">🖤</span></div></div>
+    <div class="content-section" id="s2"><div class="box">تۆ دەرگاکەت داخست، منیش متمانەی خۆمم لە پشت دەرگاکەوە بەجێهێشت.<br><span class="heart" onclick="next(2)">🖤</span></div></div>
+    <div class="content-section" id="s3"><div class="box">چیتر چاوەڕێی هاتنەوەی کەسێک ناکەم کە نەزانێت چۆن دڵی کەسێک بپارێزێت.<br><span class="heart" onclick="next(3)">🖤</span></div></div>
+    <div class="content-section" id="s4"><div class="box">ماڵئاوا، چیتر ڕێگەت  نەیەتەوە ڕێگەم💐. <br><button onclick="location.reload()" style="margin-top:30px; background:#800000; border:none; padding:15px 30px; color:white; border-radius:10px; cursor:pointer; font-size: 1.2rem;">گەڕانەوە</button></div></div>
+</div>
+
+<video id="audio" loop style="display: none;"><source src="mndarya.mp4" type="video/mp4"></video>
+
+<script>
+    const stars = document.getElementById('stars');
+    for(let i=0; i<120; i++) {
+        let s = document.createElement('div');
+        s.className = 'star';
+        let size = Math.random()*3 + 'px';
+        s.style.width = size; s.style.height = size;
+        s.style.left = Math.random()*100 + 'vw';
+        s.style.top = Math.random()*100 + 'vh';
+        s.style.animationDelay = Math.random()*4 + 's';
+        stars.appendChild(s);
+    }
+
+    function showContent() {
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('audio').play();
+        document.getElementById('s1').style.opacity = "1";
+    }
+
+    function next(id) {
+        let nextEl = document.getElementById('s' + (id + 1));
+        if(nextEl) {
+            nextEl.style.opacity = "1";
+            nextEl.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+</script>
+</body>
+</html>
